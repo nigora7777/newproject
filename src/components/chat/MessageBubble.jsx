@@ -1,0 +1,55 @@
+import AttachmentChip from './AttachmentChip';
+import ProgressBubble from './ProgressBubble';
+
+export default function MessageBubble({ message }) {
+  // Если это сообщение прогресса — рендерим отдельный компонент
+  if (message.role === 'progress') {
+    return (
+      <ProgressBubble
+        stages={message.stages}
+        errorMessage={message.errorMessage}
+      />
+    );
+  }
+
+  const isUser = message.role === 'user';
+
+  const time = new Date(message.timestamp).toLocaleTimeString('ru-RU', {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+
+  return (
+    <div className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}>
+      <div
+        className={`max-w-[75%] rounded-2xl px-4 py-2 shadow-sm ${
+          isUser
+            ? 'bg-blue-600 text-white rounded-br-md'
+            : 'bg-white text-gray-900 rounded-bl-md border border-gray-200'
+        }`}
+      >
+        {message.content && (
+          <div className="whitespace-pre-wrap break-words">
+            {message.content}
+          </div>
+        )}
+
+        {message.attachments?.length > 0 && (
+          <div className="mt-2 flex flex-col gap-2">
+            {message.attachments.map((att) => (
+              <AttachmentChip key={att.id} attachment={att} />
+            ))}
+          </div>
+        )}
+
+        <div
+          className={`text-[11px] mt-1 ${
+            isUser ? 'text-blue-100' : 'text-gray-400'
+          } text-right`}
+        >
+          {time}
+        </div>
+      </div>
+    </div>
+  );
+}
