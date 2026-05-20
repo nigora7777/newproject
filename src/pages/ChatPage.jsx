@@ -49,7 +49,7 @@ export default function ChatPage() {
     })();
 
     return () => { isMounted = false; };
-  }, [token]); // Следим за изменением токена
+  }, [token]); // изменение токена
 
   // Функция сохранения токена из текстового поля в Zustand
   const handleApplyToken = (e) => {
@@ -58,7 +58,7 @@ export default function ChatPage() {
     setToken(trimmedToken); // Сохраняем в стор, сработает useEffect выше
   };
 
-  // Отправка сообщения с оптимистичным обновлением и этапами обработки
+  // Отправка сообщения с  обновлением и этапами обработки
   const handleSend = async ({ content, files }) => {
     if (!token) {
       alert('Сначала введите и примените Bearer токен в шапке приложения!');
@@ -141,11 +141,11 @@ export default function ChatPage() {
 
   return (
     <div className="h-screen flex flex-col bg-gray-50">
-      {/* Обновленная Шапка с полем ввода токена */}
+      {/*  Шапка с полем ввода токена */}
       <header className="bg-white border-b border-gray-200 px-4 py-3 shadow-sm">
         <div className="max-w-3xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h1 className="text-lg font-semibold text-blue-600">Чат с ИИ (Тест API)</h1>
+            <h1 className="text-lg font-semibold text-blue-600">Чат с ИИ</h1>
             <p className="text-xs text-gray-500">
               {user?.displayName || user?.email}
             </p>

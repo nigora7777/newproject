@@ -2,7 +2,7 @@ import AttachmentChip from './AttachmentChip';
 import ProgressBubble from './ProgressBubble';
 
 export default function MessageBubble({ message }) {
-  // Если это сообщение прогресса — рендерим отдельный компонент
+  //  Пока идет генерация, и роль равна 'progress', рендеринг только блок этапов
   if (message.role === 'progress') {
     return (
       <ProgressBubble
@@ -28,6 +28,16 @@ export default function MessageBubble({ message }) {
             : 'bg-white text-gray-900 rounded-bl-md border border-gray-200'
         }`}
       >
+        {/* Если это ответ ассистента - там же и выполненные/невыполненные этапы + сам ответ */}
+        {!isUser && message.stages?.length > 0 && (
+          <div className="mb-3 pb-2 border-b border-gray-100">
+            <ProgressBubble
+              stages={message.stages}
+              errorMessage={message.errorMessage}
+            />
+          </div>
+        )}
+
         {message.content && (
           <div className="whitespace-pre-wrap break-words">
             {message.content}

@@ -20,7 +20,7 @@ export default function MessageInput({ onSend, disabled }) {
   const handleFileSelect = (e) => {
     const selected = Array.from(e.target.files);
 
-    // Валидируем каждый файл
+    // Валидация каждого файла
     const valid = [];
     for (const file of selected) {
       if (file.size > MAX_FILE_SIZE) {
@@ -35,7 +35,7 @@ export default function MessageInput({ onSend, disabled }) {
     }
 
     setFiles((prev) => [...prev, ...valid]);
-    // Сбрасываем input, чтобы можно было выбрать тот же файл повторно
+    // Сброс input, чтобы можно было выбрать тот же файл повторно
     e.target.value = '';
   };
 

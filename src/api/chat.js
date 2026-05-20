@@ -71,7 +71,8 @@ export async function sendMessage({ content, files }, onProgress) {
     content: fakeAiReply(content, files.length > 0),
     timestamp: new Date().toISOString(),
     attachments: [],
+    stages: progressMessage ? progressMessage.stages : [],
   };
 
-  return { userMessage, assistantMessage, progressMessage };
+  return { userMessage, assistantMessage, progressMessage, };
 }
