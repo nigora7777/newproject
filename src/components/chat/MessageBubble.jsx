@@ -24,7 +24,7 @@ export default function MessageBubble({ message }) {
       <div
         className={`max-w-[75%] rounded-2xl px-4 py-2 shadow-sm ${
           isUser
-            ? 'bg-blue-600 text-white rounded-br-md'
+            ? 'bg-[#a0a0a0] text-white rounded-br-md'
             : 'bg-white text-gray-900 rounded-bl-md border border-gray-200'
         }`}
       >
@@ -54,7 +54,7 @@ export default function MessageBubble({ message }) {
 
         <div
           className={`text-[11px] mt-1 ${
-            isUser ? 'text-blue-100' : 'text-gray-400'
+            isUser ? 'text-[#a0a0a0]' : 'text-gray-400'
           } text-right`}
         >
           {time}

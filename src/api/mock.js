@@ -19,7 +19,7 @@ export const initMockServer = () => {
       200,
       {
         messages: [
-          { id: '1', role: 'user', content: 'Привет!', timestamp: new Date().toISOString() },
+        //   { id: '1', role: 'user', content: 'Привет!', timestamp: new Date().toISOString() },
           { id: '2', role: 'assistant', content: 'Привет! Mock-сервер активен. Введите сообщение и прикрепите файлы.', timestamp: new Date().toISOString() }
         ]
       }

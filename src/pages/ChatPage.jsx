@@ -145,7 +145,7 @@ export default function ChatPage() {
       <header className="bg-white border-b border-gray-200 px-4 py-3 shadow-sm">
         <div className="max-w-3xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h1 className="text-lg font-semibold text-blue-600">Чат с ИИ</h1>
+            <h1 className="text-lg font-semibold text-[#a0a0a0]">Чат с ИИ</h1>
             <p className="text-xs text-gray-500">
               {user?.displayName || user?.email}
             </p>
@@ -158,11 +158,11 @@ export default function ChatPage() {
               placeholder="Вставьте Bearer токен сюда..."
               value={inputToken}
               onChange={(e) => setInputToken(e.target.value)}
-              className="w-full px-3 py-1.5 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="w-full px-3 py-1.5 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#a0a0a0]"
             />
             <button
               type="submit"
-              className="px-3 py-1.5 text-sm bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition-colors whitespace-nowrap"
+              className="px-3 py-1.5 text-sm bg-[#FF5B23] text-white font-medium rounded-md hover:bg-[#e04f1f] transition-colors whitespace-nowrap"
             >
               Применить
             </button>

@@ -7,11 +7,11 @@ const STATUS_ICONS = {
   ),
   running: (
     // Крутилка из Heroicons
-    <ArrowPathIcon className="w-5 h-5 text-blue-600 animate-spin flex-shrink-0" />
+    <ArrowPathIcon className="w-5 h-5 text-[#a0a0a0] animate-spin flex-shrink-0" />
   ),
   done: (
     // Зелёный кружок с галочкой
-    <span className="w-5 h-5 rounded-full bg-green-500 flex items-center
+    <span className="w-5 h-5 rounded-full bg-[#2365bc] flex items-center
                      justify-center flex-shrink-0">
       <CheckIcon className="w-3.5 h-3.5 text-white" strokeWidth={3} />
     </span>

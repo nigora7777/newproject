@@ -21,7 +21,7 @@ export default function AttachmentChip({ attachment, onRemove, variant = 'bubble
         <button
           type="button"
           onClick={onRemove}
-          className="ml-1 text-gray-400 hover:text-red-500"
+          className="ml-1 text-gray-400 hover:text-[#FF5B23]"
           aria-label="Удалить файл"
         >
           <XMarkIcon className="w-4 h-4" />

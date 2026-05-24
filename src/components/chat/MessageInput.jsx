@@ -28,7 +28,7 @@ export default function MessageInput({ onSend, disabled }) {
         continue;
       }
       if (!ALLOWED_TYPES.includes(file.type)) {
-        alert(`"${file.name}" — неподдерживаемый тип`);
+        alert(`"${file.name}" - неподдерживаемый тип`);
         continue;
       }
       valid.push(file);
@@ -87,7 +87,7 @@ export default function MessageInput({ onSend, disabled }) {
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={disabled}
-            className="p-2 text-gray-500 hover:text-blue-600 hover:bg-gray-100
+            className="p-2 text-gray-500 hover:text-[#a0a0a0] hover:bg-gray-100
                        rounded-lg transition disabled:opacity-50
                        disabled:cursor-not-allowed"
             title="Прикрепить файл"
@@ -113,7 +113,7 @@ export default function MessageInput({ onSend, disabled }) {
             rows={1}
             className="flex-1 resize-none border border-gray-300 rounded-2xl
                        px-4 py-2 focus:outline-none focus:ring-2
-                       focus:ring-blue-500 focus:border-transparent
+                       focus:ring-[#FF5B23] focus:border-transparent
                        max-h-32 disabled:bg-gray-50"
             style={{ minHeight: '40px' }}
           />
@@ -121,8 +121,8 @@ export default function MessageInput({ onSend, disabled }) {
                     <button
             type="submit"
             disabled={disabled || (!text.trim() && files.length === 0)}
-            className="p-2 bg-blue-600 text-white rounded-2xl
-                       hover:bg-blue-700 transition disabled:opacity-50
+            className="p-2 bg-[#FF5B23] text-white rounded-2xl
+                       hover:bg-[#e04f1f] transition disabled:opacity-50
                        disabled:cursor-not-allowed"
             title="Отправить"
           >
@@ -132,7 +132,7 @@ export default function MessageInput({ onSend, disabled }) {
 
         {/* Подсказка */}
         <p className="text-xs text-gray-400 mt-1 text-center">
-          Enter — отправить, Shift+Enter — новая строка
+          Enter - отправить, Shift+Enter - новая строка
         </p>
       </div>
     </form>
